@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>অ্যানিভার্সারির নিমন্ত্রণ — সাকিব ও রুমা</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--deep:#06222e;--teal:#0b3d4a;--gold:#c9a227;--gold2:#e8c96a;--cream:#f4fbf9}
+body{font-family:'Hind Siliguri',sans-serif;background:linear-gradient(180deg,var(--teal),var(--deep) 60%);color:var(--cream);overflow-x:hidden}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.star{position:absolute;border-radius:50%;background:radial-gradient(circle,#fff8dd,#e8c96a);animation:twinkle ease-in-out infinite;will-change:opacity,transform}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.95;transform:scale(1.25)}}
+#cover{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(ellipse at center,#14666b 0%,var(--teal) 55%,var(--deep) 100%);transition:opacity .9s ease,transform .9s ease}
+#cover.open{opacity:0;transform:scale(1.06);pointer-events:none}
+.mono{width:110px;height:110px;border:2px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:36px;color:var(--gold2);margin-bottom:22px;box-shadow:0 0 40px rgba(201,162,39,.3),inset 0 0 24px rgba(201,162,39,.22);animation:pulse 2.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 24px rgba(201,162,39,.22)}50%{box-shadow:0 0 54px rgba(201,162,39,.5)}}
+#cover h2{font-size:20px;font-weight:500;letter-spacing:2px;color:var(--gold2)}
+#cover h1{font-size:clamp(34px,8vw,54px);margin:10px 0 6px;line-height:1.3}
+#cover p{opacity:.88;font-size:16px}
+.btn{margin-top:30px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#06222e;border:none;padding:15px 46px;font-size:18px;font-weight:700;border-radius:50px;cursor:pointer;font-family:inherit;box-shadow:0 10px 30px rgba(201,162,39,.38);transition:transform .25s}
+.btn:hover{transform:translateY(-3px) scale(1.03)}
+main{position:relative;z-index:2;max-width:640px;margin:0 auto;padding:0 20px 70px}
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.years{display:inline-block;padding:7px 22px;border:1px solid rgba(201,162,39,.6);border-radius:50px;color:var(--gold2);font-weight:600;letter-spacing:1px;background:rgba(201,162,39,.08)}
+.ornament{color:var(--gold);letter-spacing:8px;font-size:14px;margin:16px 0}
+.hero h1{font-size:clamp(40px,10vw,62px);line-height:1.32;background:linear-gradient(120deg,#ffffff,var(--gold2),#ffffff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:18px;opacity:.92;margin-top:12px;line-height:1.85}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+.card{background:linear-gradient(160deg,rgba(244,251,249,.08),rgba(244,251,249,.03));border:1px solid rgba(201,162,39,.42);border-radius:22px;padding:34px 26px;text-align:center;margin:26px 0;backdrop-filter:blur(6px)}
+.card h3{color:var(--gold2);font-size:24px;margin-bottom:12px}
+.card p{font-size:17px;line-height:1.9}
+.big-date{font-size:30px;font-weight:700;color:#fff}
+.count{display:flex;gap:12px;justify-content:center;margin-top:20px}
+.count div{background:rgba(0,0,0,.32);border:1px solid rgba(201,162,39,.5);border-radius:14px;min-width:68px;padding:12px 6px}
+.count b{font-size:26px;display:block;color:var(--gold2)}
+.count span{font-size:12px;opacity:.85}
+.timeline{text-align:left;max-width:420px;margin:6px auto 0}
+.timeline li{list-style:none;position:relative;padding:0 0 22px 34px;font-size:16px;line-height:1.75}
+.timeline li::before{content:"💛";position:absolute;left:0;top:0;font-size:15px}
+.timeline li::after{content:"";position:absolute;left:8px;top:26px;bottom:2px;width:1.5px;background:linear-gradient(rgba(201,162,39,.7),transparent)}
+.timeline li:last-child::after{display:none}
+.timeline b{color:var(--gold2)}
+.mapbtn{display:inline-block;margin-top:18px;padding:12px 34px;border:1.5px solid var(--gold);border-radius:50px;color:var(--gold2);text-decoration:none;font-weight:600;transition:.3s}
+.mapbtn:hover{background:var(--gold);color:var(--deep)}
+.rsvp{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.rsvp a{padding:14px 36px;border-radius:50px;text-decoration:none;font-weight:700;font-size:16px}
+.yes{background:linear-gradient(135deg,#25d366,#128c7e);color:#fff}
+.no{background:transparent;border:1.5px solid rgba(244,251,249,.5);color:var(--cream)}
+footer{text-align:center;opacity:.78;font-size:14px;margin-top:44px;line-height:1.9}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+
+<div id="cover">
+  <div class="mono">S · R</div>
+  <h2>অ্যানিভার্সারির নিমন্ত্রণ</h2>
+  <h1>সাকিব ও রুমা</h1>
+  <p>ভালোবাসার পাঁচ বছর পূর্তির আমন্ত্রণ</p>
+  <button class="btn" onclick="openCard()">খুলুন ✦</button>
+</div>
+
+<main>
+  <section class="hero">
+    <span class="years">💞 ৫ম বিবাহবার্ষিকী</span>
+    <div class="ornament">✦ ✦ ✦</div>
+    <h1>সাকিব হাসান<br>ও<br>রুমা আক্তার</h1>
+    <p class="sub">পাঁচ বছর আগে শুরু হওয়া আমাদের গল্পের<br>আরেকটি সুন্দর অধ্যায় উদ্‌যাপনে<br>আপনাকে সাদর আমন্ত্রণ জানাচ্ছি।</p>
+    <div class="ornament">✦ ✦ ✦</div>
+  </section>
+
+  <section class="card reveal">
+    <h3>💛 আমাদের গল্প</h3>
+    <ul class="timeline">
+      <li><b>২০১৯</b> — প্রথম দেখা, বইমেলার ভিড়ে।</li>
+      <li><b>২০২১</b> — বিয়ে, দুটি মন এক হলো।</li>
+      <li><b>২০২৩</b> — আমাদের ঘরে এলো ছোট্ট অতিথি।</li>
+      <li><b>২০২৬</b> — পাঁচ বছর, ভালোবাসা আরও গভীর।</li>
+    </ul>
+  </section>
+
+  <section class="card reveal">
+    <h3>📅 তারিখ ও সময়</h3>
+    <p class="big-date">রবিবার, ২১ ডিসেম্বর ২০২৬</p>
+    <p>সন্ধ্যা ৬টা থেকে রাত ১০টা</p>
+    <div class="count">
+      <div><b id="d">0</b><span>দিন</span></div>
+      <div><b id="h">0</b><span>ঘণ্টা</span></div>
+      <div><b id="m">0</b><span>মিনিট</span></div>
+      <div><b id="s">0</b><span>সেকেন্ড</span></div>
+    </div>
+  </section>
+
+  <section class="card reveal">
+    <h3>📍 অনুষ্ঠানস্থল</h3>
+    <p>লেকভিউ রেস্টুরেন্ট, ফয়'স লেক<br>চট্টগ্রাম, বাংলাদেশ</p>
+    <a class="mapbtn" href="https://maps.google.com/?q=Foy's+Lake+Chattogram" target="_blank" rel="noopener">ম্যাপে দেখুন</a>
+  </section>
+
+  <section class="card reveal">
+    <h3>💌 আপনি আসছেন তো?</h3>
+    <p>আপনার উপস্থিতি নিশ্চিত করুন</p>
+    <div class="rsvp">
+      <a class="yes" href="https://wa.me/?text=আসসালামু%20আলাইকুম!%20অ্যানিভার্সারিতে%20আমরা%20আসছি%20ইনশাআল্লাহ।" target="_blank" rel="noopener">হ্যাঁ, আসছি</a>
+      <a class="no" href="https://wa.me/?text=দুঃখিত,%20আসতে%20পারছি%20না।%20শুভকামনা%20রইল।" target="_blank" rel="noopener">আসতে পারছি না</a>
+    </div>
+  </section>
+
+  <footer>আপনাদের ভালোবাসা ও দোয়াই আমাদের শক্তি।<br>— সাকিব ও রুমা</footer>
+</main>
+
+<script>
+function openCard(){document.getElementById('cover').classList.add('open');}
+const stars=document.getElementById('stars');
+for(let i=0;i<70;i++){const s=document.createElement('div');s.className='star';
+  const z=2+Math.random()*4;s.style.width=z+'px';s.style.height=z+'px';
+  s.style.left=Math.random()*100+'vw';s.style.top=Math.random()*100+'vh';
+  s.style.animationDuration=(2+Math.random()*3.5)+'s';
+  s.style.animationDelay=(-Math.random()*4)+'s';
+  stars.appendChild(s);}
+const target=new Date('2026-12-21T18:00:00+06:00').getTime();
+setInterval(()=>{let t=Math.max(0,target-Date.now());
+  d.textContent=Math.floor(t/864e5);h.textContent=Math.floor(t/36e5)%24;
+  m.textContent=Math.floor(t/6e4)%60;s.textContent=Math.floor(t/1e3)%60;},1000);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.2});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

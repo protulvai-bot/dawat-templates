@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>নিমন্ত্রণ — প্রিমিয়াম অনলাইন ইনভিটেশন টেমপ্লেট</title>
+<meta name="description" content="বিয়ে, জন্মদিন ও অ্যানিভার্সারির জন্য প্রিমিয়াম বাংলা অনলাইন নিমন্ত্রণ টেমপ্লেট।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--deep:#160a24;--violet:#2a1450;--gold:#c9a227;--gold2:#e8c96a;--cream:#fdf6ec;--muted:rgba(253,246,236,.72)}
+html{scroll-behavior:smooth}
+body{font-family:'Hind Siliguri',sans-serif;background:radial-gradient(1200px 600px at 80% -10%,#4b2382 0%,transparent 60%),radial-gradient(900px 500px at -10% 30%,#5c0e3a 0%,transparent 55%),var(--deep);color:var(--cream);overflow-x:hidden}
+.sparkles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.spark{position:absolute;border-radius:50%;background:radial-gradient(circle,#ffe9a8,#c9a227);opacity:.5;animation:float linear infinite;will-change:transform,opacity}
+@keyframes float{0%{transform:translateY(105vh) scale(.6);opacity:0}12%{opacity:.65}88%{opacity:.5}100%{transform:translateY(-8vh) scale(1.1);opacity:0}}
+header{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:18px 22px;max-width:1100px;margin:0 auto}
+.logo{font-size:24px;font-weight:700;letter-spacing:.5px}
+.logo span{color:var(--gold2)}
+nav a{color:var(--muted);text-decoration:none;margin-left:20px;font-weight:500;transition:color .25s}
+nav a:hover{color:var(--gold2)}
+.hero{position:relative;z-index:2;text-align:center;padding:56px 22px 30px;max-width:820px;margin:0 auto}
+.badge{display:inline-block;padding:7px 18px;border:1px solid rgba(201,162,39,.55);border-radius:50px;color:var(--gold2);font-size:14px;font-weight:600;letter-spacing:1px;background:rgba(201,162,39,.08)}
+.hero h1{font-size:clamp(36px,8.5vw,62px);line-height:1.3;margin:22px 0 14px;background:linear-gradient(120deg,#fff3d6,var(--gold2) 55%,#fff3d6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:clamp(16px,4vw,19px);color:var(--muted);line-height:1.85}
+.cta{display:inline-block;margin-top:30px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2a1450;text-decoration:none;padding:15px 44px;font-size:17px;font-weight:700;border-radius:50px;box-shadow:0 12px 34px rgba(201,162,39,.35);transition:transform .25s}
+.cta:hover{transform:translateY(-3px) scale(1.03)}
+.filters{position:relative;z-index:2;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:34px 16px 8px}
+.filters button{font-family:inherit;font-size:15px;font-weight:600;padding:10px 26px;border-radius:50px;border:1.5px solid rgba(201,162,39,.5);background:transparent;color:var(--cream);cursor:pointer;transition:all .25s}
+.filters button:hover{border-color:var(--gold2);transform:translateY(-2px)}
+.filters button.active{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2a1450;border-color:transparent}
+.grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;max-width:1100px;margin:0 auto;padding:28px 22px 70px}
+.card{display:block;text-decoration:none;color:var(--cream);background:linear-gradient(165deg,rgba(255,246,230,.09),rgba(255,246,230,.03));border:1px solid rgba(201,162,39,.35);border-radius:24px;overflow:hidden;transition:transform .35s,box-shadow .35s,opacity .35s;will-change:transform}
+.card:hover{transform:translateY(-8px);box-shadow:0 24px 48px rgba(0,0,0,.45)}
+.card.hide{display:none}
+.thumb{height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;position:relative;overflow:hidden}
+.thumb .ring{width:76px;height:76px;border:2px solid rgba(232,201,106,.9);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:26px;color:#ffe9a8;margin-bottom:14px;background:rgba(0,0,0,.22)}
+.thumb h3{font-size:25px;line-height:1.35}
+.thumb small{opacity:.85;font-size:14px;margin-top:5px}
+.t-wedding{background:radial-gradient(ellipse at center,#7a1430,#5c0e1e 58%,#3d0814)}
+.t-birthday{background:radial-gradient(ellipse at center,#ff7eb6,#8b2fc9 60%,#3b1470)}
+.t-anniversary{background:radial-gradient(ellipse at center,#14666b,#0b3d4a 58%,#06222e)}
+.meta{padding:20px 22px 24px}
+.meta .cat{color:var(--gold2);font-size:13px;font-weight:700;letter-spacing:1.5px}
+.meta h4{font-size:20px;margin:6px 0 6px}
+.meta p{color:var(--muted);font-size:15px;line-height:1.75}
+.meta .go{display:inline-block;margin-top:14px;font-weight:700;color:var(--gold2)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .85s ease,transform .85s ease}
+.reveal.in{opacity:1;transform:none}
+footer{position:relative;z-index:2;text-align:center;color:var(--muted);font-size:14px;line-height:1.9;padding:0 20px 46px}
+@media(max-width:560px){nav a{margin-left:13px;font-size:15px}.hero{padding-top:36px}}
+</style>
+</head>
+<body>
+<div class="sparkles" id="sparkles"></div>
+<header>
+  <div class="logo">✦ নিম<span>ন্ত্রণ</span></div>
+  <nav><a href="#templates">টেমপ্লেট</a><a href="#templates">বিয়ে</a><a href="#templates">জন্মদিন</a></nav>
+</header>
+
+<section class="hero">
+  <span class="badge">প্রিমিয়াম বাংলা ইনভিটেশন</span>
+  <h1>আপনার আনন্দের দিনের<br>ডিজিটাল নিমন্ত্রণ</h1>
+  <p>বিয়ে, জন্মদিন কিংবা অ্যানিভার্সারি — পছন্দের টেমপ্লেট বেছে নিন, লিংক পাঠিয়ে দিন প্রিয়জনদের কাছে। কাগজের কার্ডের চেয়েও সুন্দর, মোবাইলে ঝটপট খুলে যায়।</p>
+  <a class="cta" href="#templates">টেমপ্লেট দেখুন ↓</a>
+</section>
+
+<div class="filters" id="templates">
+  <button class="active" data-filter="all">সব টেমপ্লেট</button>
+  <button data-filter="wedding">💍 বিয়ে</button>
+  <button data-filter="birthday">🎂 জন্মদিন</button>
+  <button data-filter="anniversary">💞 অ্যানিভার্সারি</button>
+</div>
+
+<div class="grid">
+  <a class="card reveal" data-cat="wedding" href="template-wedding.html">
+    <div class="thumb t-wedding"><div class="ring">A · N</div><h3>আরিফ ও নুসরাত</h3><small>মেরুন ও সোনালি রাজকীয় থিম</small></div>
+    <div class="meta"><span class="cat">বিয়ে</span><h4>রাজকীয় মেরুন</h4><p>খাম খোলার অ্যানিমেশন, সোনালি পাপড়ির বৃষ্টি, লাইভ কাউন্টডাউন আর RSVP বাটন।</p><span class="go">প্রিভিউ দেখুন →</span></div>
+  </a>
+  <a class="card reveal" data-cat="birthday" href="template-birthday.html">
+    <div class="thumb t-birthday"><div class="ring">🎈</div><h3>রাফির জন্মদিন</h3><small>রঙিন বেলুন ও কনফেটি থিম</small></div>
+    <div class="meta"><span class="cat">জন্মদিন</span><h4>রঙিন উৎসব</h4><p>বেলুন ওড়ার অ্যানিমেশন, কনফেটি ঝরঝর, কাউন্টডাউন আর মজার RSVP।</p><span class="go">প্রিভিউ দেখুন →</span></div>
+  </a>
+  <a class="card reveal" data-cat="anniversary" href="template-anniversary.html">
+    <div class="thumb t-anniversary"><div class="ring">S · R</div><h3>সাকিব ও রুমা</h3><small>গভীর টিল ও সোনালি এলিগ্যান্ট থিম</small></div>
+    <div class="meta"><span class="cat">অ্যানিভার্সারি</span><h4>এলিগ্যান্ট টিল</h4><p>শান্ত প্রিমিয়াম লুক, ঝিকমিক তারা, ভালোবাসার গল্পের টাইমলাইন আর RSVP।</p><span class="go">প্রিভিউ দেখুন →</span></div>
+  </a>
+</div>
+
+<footer>প্রতিটি টেমপ্লেট মোবাইল-ফার্স্ট, সুপারফাস্ট ও অ্যানিমেশনে ভরপুর।<br>নাম, তারিখ ও জায়গা বদলে নিজের মতো করে নেওয়া যায়।</footer>
+
+<script>
+const sp=document.getElementById('sparkles');
+for(let i=0;i<30;i++){const s=document.createElement('div');s.className='spark';
+const z=3+Math.random()*6;s.style.width=z+'px';s.style.height=z+'px';
+s.style.left=Math.random()*100+'vw';s.style.animationDuration=(9+Math.random()*10)+'s';
+s.style.animationDelay=(-Math.random()*14)+'s';sp.appendChild(s);}
+document.querySelectorAll('.filters button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const f=btn.dataset.filter;
+    document.querySelectorAll('.card').forEach(c=>{
+      c.classList.toggle('hide',f!=='all'&&c.dataset.cat!==f);
+    });
+  });
+});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

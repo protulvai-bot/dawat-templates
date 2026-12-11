@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>বিয়ের নিমন্ত্রণ — আরিফ ও নুসরাত</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--maroon:#5c0e1e;--deep:#3d0814;--gold:#c9a227;--gold2:#e8c96a;--cream:#fdf6ec}
+body{font-family:'Hind Siliguri',sans-serif;background:var(--deep);color:var(--cream);overflow-x:hidden}
+.petals{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.petal{position:absolute;top:-4vh;width:14px;height:14px;background:radial-gradient(circle at 30% 30%,#f7d774,#c9a227);border-radius:80% 0 80% 0;opacity:.55;animation:fall linear infinite;will-change:transform}
+@keyframes fall{to{transform:translateY(112vh) rotate(560deg)}}
+#cover{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(ellipse at center,#7a1430 0%,var(--maroon) 55%,var(--deep) 100%);transition:opacity .9s ease,transform .9s ease}
+#cover.open{opacity:0;transform:scale(1.06);pointer-events:none}
+.mono{width:110px;height:110px;border:2px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:38px;color:var(--gold2);margin-bottom:22px;box-shadow:0 0 40px rgba(201,162,39,.35),inset 0 0 24px rgba(201,162,39,.25);animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 26px rgba(201,162,39,.25)}50%{box-shadow:0 0 52px rgba(201,162,39,.55)}}
+#cover h2{font-size:20px;font-weight:500;letter-spacing:2px;color:var(--gold2)}
+#cover h1{font-size:clamp(34px,8vw,54px);margin:10px 0 6px;line-height:1.25}
+#cover p{opacity:.85;font-size:16px}
+.btn{margin-top:30px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#3d0814;border:none;padding:15px 46px;font-size:18px;font-weight:700;border-radius:50px;cursor:pointer;font-family:inherit;box-shadow:0 10px 30px rgba(201,162,39,.4);transition:transform .25s}
+.btn:hover{transform:translateY(-3px) scale(1.03)}
+main{position:relative;z-index:2;max-width:640px;margin:0 auto;padding:0 20px 70px}
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.bismillah{font-size:22px;color:var(--gold2);margin-bottom:18px}
+.ornament{color:var(--gold);letter-spacing:8px;font-size:14px;margin:14px 0}
+.hero h1{font-size:clamp(40px,10vw,64px);line-height:1.3;background:linear-gradient(120deg,#fff3d6,var(--gold2),#fff3d6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:18px;opacity:.9;margin-top:12px;line-height:1.8}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+.card{background:linear-gradient(160deg,rgba(255,246,230,.08),rgba(255,246,230,.03));border:1px solid rgba(201,162,39,.45);border-radius:22px;padding:34px 26px;text-align:center;margin:26px 0;backdrop-filter:blur(6px)}
+.card h3{color:var(--gold2);font-size:24px;margin-bottom:12px}
+.card p{font-size:17px;line-height:1.9;opacity:.95}
+.big-date{font-size:30px;font-weight:700;color:#fff}
+.count{display:flex;gap:12px;justify-content:center;margin-top:20px}
+.count div{background:rgba(0,0,0,.35);border:1px solid rgba(201,162,39,.5);border-radius:14px;min-width:68px;padding:12px 6px}
+.count b{font-size:26px;display:block;color:var(--gold2)}
+.count span{font-size:12px;opacity:.8}
+.mapbtn{display:inline-block;margin-top:18px;padding:12px 34px;border:1.5px solid var(--gold);border-radius:50px;color:var(--gold2);text-decoration:none;font-weight:600;transition:.3s}
+.mapbtn:hover{background:var(--gold);color:var(--deep)}
+.rsvp{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.rsvp a{padding:14px 36px;border-radius:50px;text-decoration:none;font-weight:700;font-size:16px}
+.yes{background:linear-gradient(135deg,#25d366,#128c7e);color:#fff}
+.no{background:transparent;border:1.5px solid rgba(253,246,236,.5);color:var(--cream)}
+footer{text-align:center;opacity:.75;font-size:14px;margin-top:44px;line-height:1.9}
+</style>
+</head>
+<body>
+<div class="petals" id="petals"></div>
+
+<div id="cover">
+  <div class="mono">A · N</div>
+  <h2>বিয়ের নিমন্ত্রণ</h2>
+  <h1>আরিফ ও নুসরাত</h1>
+  <p>আপনার জন্য একটি বিশেষ আমন্ত্রণ অপেক্ষা করছে</p>
+  <button class="btn" onclick="openCard()">খুলুন ✦</button>
+</div>
+
+<main>
+  <section class="hero">
+    <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <div class="ornament">✦ ✦ ✦</div>
+    <h1>আরিফ হোসেন<br>ও<br>নুসরাত জাহান</h1>
+    <p class="sub">আল্লাহর অশেষ রহমতে আমরা বিবাহ বন্ধনে আবদ্ধ হতে যাচ্ছি।<br>এই আনন্দের দিনে আপনার উপস্থিতি আমাদের জন্য সবচেয়ে বড় উপহার।</p>
+    <div class="ornament">✦ ✦ ✦</div>
+  </section>
+
+  <section class="card reveal">
+    <h3>📅 তারিখ ও সময়</h3>
+    <p class="big-date">শুক্রবার, ১৯ ডিসেম্বর ২০২৬</p>
+    <p>বিকাল ৪টা থেকে রাত ১০টা</p>
+    <div class="count">
+      <div><b id="d">0</b><span>দিন</span></div>
+      <div><b id="h">0</b><span>ঘণ্টা</span></div>
+      <div><b id="m">0</b><span>মিনিট</span></div>
+      <div><b id="s">0</b><span>সেকেন্ড</span></div>
+    </div>
+  </section>
+
+  <section class="card reveal">
+    <h3>📍 অনুষ্ঠানস্থল</h3>
+    <p>গ্র্যান্ড বলরুম, হোটেল সি প্যালেস<br>চট্টগ্রাম, বাংলাদেশ</p>
+    <a class="mapbtn" href="https://maps.google.com/?q=Chattogram" target="_blank" rel="noopener">ম্যাপে দেখুন</a>
+  </section>
+
+  <section class="card reveal">
+    <h3>💌 আপনি আসছেন তো?</h3>
+    <p>আপনার উপস্থিতি নিশ্চিত করুন</p>
+    <div class="rsvp">
+      <a class="yes" href="https://wa.me/?text=আসসালামু%20আলাইকুম!%20আমি%20আসছি%20ইনশাআল্লাহ।" target="_blank" rel="noopener">হ্যাঁ, আসছি</a>
+      <a class="no" href="https://wa.me/?text=দুঃখিত,%20আসতে%20পারছি%20না।" target="_blank" rel="noopener">আসতে পারছি না</a>
+    </div>
+  </section>
+
+  <footer>আপনাদের দোয়া ও ভালোবাসাই আমাদের পথচলার শক্তি।<br>— আরিফ ও নুসরাত পরিবার</footer>
+</main>
+
+<script>
+function openCard(){document.getElementById('cover').classList.add('open');}
+const petals=document.getElementById('petals');
+for(let i=0;i<26;i++){const p=document.createElement('div');p.className='petal';
+p.style.left=Math.random()*100+'vw';p.style.animationDuration=(7+Math.random()*8)+'s';
+p.style.animationDelay=(-Math.random()*12)+'s';const s=8+Math.random()*10;
+p.style.width=s+'px';p.style.height=s+'px';petals.appendChild(p);}
+const target=new Date('2026-12-19T16:00:00+06:00').getTime();
+setInterval(()=>{let t=Math.max(0,target-Date.now());
+d.textContent=Math.floor(t/864e5);h.textContent=Math.floor(t/36e5)%24;
+m.textContent=Math.floor(t/6e4)%60;s.textContent=Math.floor(t/1e3)%60;},1000);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.2});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
